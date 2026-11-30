@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+.env
+CLAUDE.local.md
+.claude/settings.local.json
+.qa-data/
+.factory/
+.mcp-data/
+mutants/
