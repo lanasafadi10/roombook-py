@@ -5,9 +5,9 @@ Python version. An identical TypeScript version lives in the `roombook-ts` repo.
 
 ## Setup
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -e ".[dev]"
 ```
 Requires Python 3.11 or later. No external runtime dependencies.
 

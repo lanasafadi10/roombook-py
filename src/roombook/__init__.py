@@ -1,4 +1,4 @@
-"""roombook — הזמנת חדרי לימוד בספריית כנרת."""
+"""roombook: study-room booking at the Kinneret library."""
 
 from .models import Booking, Room
 from .rules import overlaps, validate_booking

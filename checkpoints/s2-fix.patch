@@ -1,0 +1,32 @@
+diff --git a/src/roombook/rules.py b/src/roombook/rules.py
+index 108b544..d432c45 100644
+--- a/src/roombook/rules.py
++++ b/src/roombook/rules.py
+@@ -31,7 +31,7 @@ def opening_hours(day: date) -> tuple[time, time] | None:
+ 
+ def overlaps(a_start: datetime, a_end: datetime, b_start: datetime, b_end: datetime) -> bool:
+     """True when two time ranges share at least one minute (R3)."""
+-    return a_start <= b_end and b_start <= a_end
++    return a_start < b_end and b_start < a_end
+ 
+ 
+ def _on_slot(moment: datetime) -> bool:
+diff --git a/tests/test_rules.py b/tests/test_rules.py
+index d1298b3..2601d29 100644
+--- a/tests/test_rules.py
++++ b/tests/test_rules.py
+@@ -23,6 +23,14 @@ def test_overlaps_containment():
+     assert overlaps(at(SUNDAY, "09:00"), at(SUNDAY, "12:00"), at(SUNDAY, "10:00"), at(SUNDAY, "10:30"))
+ 
+ 
++def test_back_to_back_is_not_overlap():
++    # R3: a booking that starts exactly when the previous one ends is allowed
++    assert not overlaps(
++        at(SUNDAY, "10:00"), at(SUNDAY, "11:00"),
++        at(SUNDAY, "11:00"), at(SUNDAY, "12:00"),
++    )
++
++
+ def test_valid_booking_has_no_errors(rooms):
+     assert validate_booking(booking(), rooms[0], []) == []
+ 

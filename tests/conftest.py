@@ -18,9 +18,9 @@ def at(day: str, hhmm: str) -> datetime:
 @pytest.fixture
 def rooms() -> list[Room]:
     return [
-        Room("R101", "חדר 101", capacity=4, floor=1, has_screen=True),
-        Room("R102", "חדר 102", capacity=2, floor=1),
-        Room("R201", "חדר 201", capacity=8, floor=2, has_screen=True),
+        Room("R101", "Room 101", capacity=4, floor=1, has_screen=True),
+        Room("R102", "Room 102", capacity=2, floor=1),
+        Room("R201", "Room 201", capacity=8, floor=2, has_screen=True),
     ]
 
 

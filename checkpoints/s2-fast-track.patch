@@ -1,0 +1,28 @@
+diff --git a/tests/test_service.py b/tests/test_service.py
+index 35fc84b..1da20e2 100644
+--- a/tests/test_service.py
++++ b/tests/test_service.py
+@@ -3,7 +3,7 @@ from datetime import date
+ 
+ import pytest
+ 
+-from conftest import SATURDAY, SUNDAY, at, booking
++from conftest import FRIDAY, SATURDAY, SUNDAY, at, booking
+ from roombook import cli
+ from roombook.service import BookingError, UnknownRoom
+ from roombook.store import JsonStore
+@@ -46,6 +46,14 @@ def test_free_slots_on_empty_day(service):
+     assert len(slots) == 27
+ 
+ 
++def test_free_slots_friday_regression(service):
++    # Regression for #31: Friday used to return no free slots at all.
++    slots = service.free_slots("R101", date.fromisoformat(FRIDAY), 60)
++    assert slots[0][0].strftime("%H:%M") == "08:00"
++    assert slots[-1][1].strftime("%H:%M") == "22:00"
++    assert len(slots) == 27
++
++
+ def test_free_slots_skip_taken_time(service):
+     service.create_booking("R101", "s1", at(SUNDAY, "10:00"), at(SUNDAY, "11:00"))
+     starts = {s.strftime("%H:%M") for s, _ in service.free_slots("R101", date.fromisoformat(SUNDAY), 60)}

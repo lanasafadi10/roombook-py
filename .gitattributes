@@ -1,2 +1,4 @@
 # Shell scripts must keep LF line endings, or sh fails on Windows checkouts (hooks would then block every edit).
 *.sh text eol=lf
+# Patches too: with CRLF, git apply warns about whitespace on every line.
+*.patch text eol=lf

@@ -1,0 +1,23 @@
+setup-report v1
+result: READY
+date: 2026-12-07
+
+[ OK ] terminal: Git Bash
+[ OK ] git version 2.56.1.windows.2
+[ OK ] git user.name is set
+[ OK ] git user.email is set
+[ OK ] git pull is configured
+[ OK ] gh is signed in to GitHub
+[ OK ] VS Code: 1.149.0
+[ OK ] Claude Code: 2.1.334 (Claude Code)
+[ OK ] Claude Code is signed in
+[ OK ] Python 3.12.10 (command: python)
+[ OK ] Python venv and pip are available
+[ OK ] repo: roombook-py
+[ OK ] remote course: the lecturer's repo
+[ OK ] remote origin: your repo
+[ OK ] you can push to origin
+[ OK ] main is on GitHub
+[ OK ] gh works on your repo
+[ OK ] tests: 26 passed
+[ OK ] arena: a bot match works
